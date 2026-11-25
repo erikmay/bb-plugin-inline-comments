@@ -1,34 +1,30 @@
 # Inline Comments for bb
 
-Comment on exact passages of an agent's reply, the way Claude Desktop and ChatGPT let you: select text, choose **Add to chat**, and keep writing your message. Every comment goes to the agent with your next message, quoted next to the passage it refers to.
+Select text in a BB agent reply and press `c` or choose **Cite**. Type an optional comment next to the selected passage, then send the quote and comment with your next message.
 
-![Comment card next to a selected passage, with bb's microphone in the field](screenshots/add-comment.png)
-
-![Highlighted passages in the reply and their comment pills in the composer](screenshots/staged-comments.png)
-
-![On a phone Add to chat sits above the composer, clear of the system menu, and the comment opens as a sheet above the keyboard](screenshots/mobile.png)
+This fork builds on [Inline Comments by Boros Máté](https://github.com/qwadrox/bb-plugin-inline-comments). It adds the **Cite** action and keyboard shortcut alongside BB’s **Add to chat**.
 
 ## Install
 
 ```sh
-bb plugin install https://github.com/qwadrox/bb-plugin-inline-comments
+bb plugin install git:https://github.com/erikmay/bb-plugin-inline-comments.git@v0.1.4
 ```
 
-Requires bb 0.46 or later. It needs no external service or account.
+Requires BB 0.46 or later with Plugin SDK 0.6.37 or later. The fork uses the same plugin ID as the original, `inline-comments`.
 
 ## How it works
 
-- Select text in a message and choose **Add to chat**. A small card opens next to the selection; type or dictate your comment (bb's microphone appears in the field when voice input is set up) and press Enter.
+- Select text in an agent reply and press `c` or choose **Cite**. The comment field opens next to the selection and takes focus. Type or dictate an optional comment and press Enter to add it to your draft.
 - On a phone the card opens as a sheet above the keyboard, repeats the quoted passage, and Return adds a line: tap **Add** to save.
 - The passage appears as a pill in the composer and stays highlighted in the transcript. Add as many as you like.
 - Click a highlighted passage, or its pill in the composer, to edit or delete the comment.
 - Write your overall feedback in the composer as usual. When you send, every pill goes with the message, and the agent receives each quoted passage with its comment.
 
-Deleting a pill from the composer removes that comment from the message. This plugin's **Add to chat** replaces bb's built-in one, which only pastes the quote into the composer.
+Deleting a pill from the composer removes that comment from the message.
 
 ## Storage
 
-Comment text is stored in this plugin's storage on your bb server and deleted a year after its last edit. Pending comments are the pills in a thread's draft, so they survive reloads like any draft.
+Comments are stored on your BB server. The plugin clears comments last edited over a year ago when it starts. Pending comments stay in the thread’s draft across reloads. When you send a draft, its quotes and comments go to the agent with the message.
 
 ## Development
 

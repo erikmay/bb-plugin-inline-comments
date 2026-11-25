@@ -127,16 +127,21 @@ export function CommentCard({
   const cancelRef = useRef(onCancel);
   cancelRef.current = onCancel;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const textarea = textareaRef.current;
     if (!textarea) return;
     // On touch the native selection handles and callout would sit on top of
     // the sheet; the passage stays painted as the pending highlight.
     if (sheet) window.getSelection()?.removeAllRanges();
-    // The selection menu returns focus after it closes; take it back once.
-    const frame = requestAnimationFrame(() => {
+
+    const focusComment = () => {
       textarea.focus({ preventScroll: true });
       textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+    };
+    // Focus before the next keystroke, then reclaim focus if the menu took it.
+    if (!sheet) focusComment();
+    const frame = requestAnimationFrame(() => {
+      if (document.activeElement !== textarea) focusComment();
     });
     return () => cancelAnimationFrame(frame);
     // Only on open.
@@ -160,8 +165,7 @@ export function CommentCard({
     return () => document.removeEventListener("pointerdown", onPointerDown, true);
   }, [ref]);
 
-  const empty = body.trim() === "";
-  const canSubmit = !busy && !recording && !empty && (mode === "create" || dirty);
+  const canSubmit = !busy && !recording && (mode === "create" || dirty);
   const submit = () => {
     if (canSubmit) onSubmit(body.trim());
   };
@@ -204,7 +208,7 @@ export function CommentCard({
         maxLength={10000}
         value={body}
         disabled={busy}
-        placeholder="Add a comment"
+        placeholder="Add an optional comment"
         // 16px on phones keeps iOS from zooming in when the field is focused.
         // Our padding outranks the room bb reserves for its voice controls, so
         // keep the microphone clear here: on the right while idle, and a row

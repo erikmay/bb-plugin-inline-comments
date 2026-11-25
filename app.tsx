@@ -1,4 +1,4 @@
-// Inline Comments: select text in a message, choose "Add to chat", and the
+// Inline Comments: select text in a message, choose "Cite", and the
 // passage (with an optional comment) rides along with your next message as a
 // pill in the composer. Highlighted passages open their comment on click.
 import { definePluginApp } from "@get-bb/plugin-sdk/app";
@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { CommentOverlay } from "./components/CommentOverlay";
 import { editorStore } from "./lib/editor-store";
 import { captureSelection, highlights } from "./lib/highlights";
-import { NATIVE_LABEL, mountNativeAddToChatHider } from "./lib/native-add-to-chat";
+import { CITE_LABEL, mountCitationShortcut } from "./lib/cite-selection";
 import { mountTouchMenuDock } from "./lib/touch-menu-dock";
 
 const MAX_QUOTE = 20000;
@@ -17,8 +17,8 @@ export default definePluginApp((app) => {
     mount: ({ generation }) => highlights.mount(generation),
   });
   app.contentScripts.register({
-    id: "replace-native-add-to-chat",
-    mount: () => mountNativeAddToChatHider(),
+    id: "cite-selection-shortcut",
+    mount: () => mountCitationShortcut(),
   });
   app.contentScripts.register({
     id: "touch-menu-dock",
@@ -28,8 +28,8 @@ export default definePluginApp((app) => {
   app.slots.experimental_appOverlay({ id: "comment-card", component: CommentOverlay });
 
   app.slots.messageAction({
-    id: "add-to-chat",
-    title: NATIVE_LABEL,
+    id: "cite",
+    title: CITE_LABEL,
     icon: "MessageSquarePlus",
     run({ threadId, message, selectedText, composer }) {
       if (!composer) {

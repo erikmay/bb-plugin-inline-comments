@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-inline-comments",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Comment on passages of agent replies and send them with your next message.",
   "license": "WTFPL",
   "author": {
@@ -9,11 +9,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/qwadrox/bb-plugin-inline-comments.git"
+    "url": "git+https://github.com/erikmay/bb-plugin-inline-comments.git"
   },
-  "homepage": "https://github.com/qwadrox/bb-plugin-inline-comments#readme",
+  "homepage": "https://github.com/erikmay/bb-plugin-inline-comments#readme",
   "bugs": {
-    "url": "https://github.com/qwadrox/bb-plugin-inline-comments/issues"
+    "url": "https://github.com/erikmay/bb-plugin-inline-comments/issues"
   },
   "keywords": [
     "bb",
@@ -29,7 +29,7 @@
   },
   "bb": {
     "name": "Inline Comments",
-    "description": "Select text in a reply, choose Add to chat, and send any number of quoted comments together with your next message.",
+    "description": "Select text in a reply, press c or choose Cite, and send any number of quoted comments together with your next message.",
     "branding": {
       "icon": "MessageSquare"
     },
@@ -38,18 +38,10 @@
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.3.0",
-    "zod": "^4.6.5"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@get-bb/plugin-sdk": "0.6.49",
-    "@types/better-sqlite3": "^7.6.12",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "better-sqlite3": "^12.0.0",
-    "cron-parser": "^5.5.0",
-    "hono": "^4.11.9",
-    "typescript": "^5.7.0",
     "@pierre/diffs": "^1.2.9",
     "@radix-ui/react-alert-dialog": "^1.1.19",
     "@radix-ui/react-context-menu": "^2.3.3",
@@ -61,10 +53,18 @@
     "@radix-ui/react-popover": "^1.1.19",
     "@radix-ui/react-select": "^2.3.3",
     "@radix-ui/react-tooltip": "^1.2.12",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "better-sqlite3": "^12.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cron-parser": "^5.5.0",
+    "hono": "^4.13.16",
     "sonner": "^1.7.4",
     "tailwind-merge": "^3.4.0",
+    "typescript": "^5.7.0",
     "vaul": "^1.1.2"
   },
   "scripts": {

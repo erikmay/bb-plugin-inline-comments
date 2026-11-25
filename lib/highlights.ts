@@ -354,6 +354,18 @@ export const highlights = {
   },
 };
 
+/** The live selection when both endpoints belong to the same assistant message. */
+export function selectedMessageRange(): Range | null {
+  const selection = window.getSelection();
+  if (!selection || selection.isCollapsed || selection.rangeCount !== 1) return null;
+
+  const range = selection.getRangeAt(0);
+  const start = range.startContainer;
+  const element = start instanceof Element ? start : start.parentElement;
+  const message = element?.closest(ASSISTANT_MARKDOWN_SELECTOR);
+  return message?.contains(range.endContainer) && selection.toString().trim() ? range : null;
+}
+
 /** The live selection inside an assistant message, if it is the one just acted on. */
 export function captureSelection(quote: string): Range | null {
   const selection = window.getSelection();

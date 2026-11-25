@@ -1,9 +1,9 @@
-import { NATIVE_LABEL } from "./native-add-to-chat";
+import { CITE_LABEL } from "./cite-selection";
 
 // On touch devices the OS draws its own selection callout (Copy, Look Up, ...)
 // right where bb places the selection menu, above the selected text. The callout
 // sits on top of the web view and takes every touch inside it, so taps on the
-// covered part of "Add to chat" never reach the page, or trigger Copy instead.
+// covered part of "Cite" never reach the page, or trigger Copy instead.
 // Web pages can't move or disable the callout, so the menu moves: it docks just
 // above the composer, away from the selection in all but its last lines.
 // If bb changes the menu's markup nothing matches and the menu stays in place.
@@ -41,7 +41,7 @@ function dockBottom() {
 
 function hasPluginAction(wrapper: Element) {
   return [...wrapper.querySelectorAll("button")].some(
-    (button) => button.textContent?.trim() === NATIVE_LABEL,
+    (button) => button.textContent?.trim() === CITE_LABEL,
   );
 }
 
