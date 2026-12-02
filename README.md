@@ -1,5 +1,10 @@
 # Inline Comments for bb
 
+> **Moved:** this fork is archived. Its successor, upgraded for bb 0.51, is
+> [Inline Comments Plus](https://github.com/erikmay/bb-plugin-inline-comments-plus)
+> (plugin id `inline-comments-plus`). The original plugin by Boros Máté lives at
+> [qwadrox/bb-plugin-inline-comments](https://github.com/qwadrox/bb-plugin-inline-comments).
+
 Select text in a BB agent reply and press `c` or choose **Cite**. Type an optional comment next to the selected passage, then send the quote and comment with your next message.
 
 This fork builds on [Inline Comments by Boros Máté](https://github.com/qwadrox/bb-plugin-inline-comments). It adds the **Cite** action and keyboard shortcut alongside BB’s **Add to chat**.
